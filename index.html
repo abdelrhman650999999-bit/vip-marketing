@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <title>غرفة عمليات VIP | American Listening Pro</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #1a1a20;
+      --border: #27272f;
+      --gold: #d4af37;
+      --gold-light: #f3d576;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.15);
+      --blue: #3b82f6;
+      --danger: #ef4444;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+      line-height: 1.6;
+    }
+
+    /* VIP Header */
+    .header {
+      background: linear-gradient(180deg, #16151c 0%, #09090b 100%);
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vip-crown {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #09090b;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .app-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .quick-copy {
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Goal Progress Bar */
+    .goal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+
+    .goal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+    }
+
+    .goal-money {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .goal-switch {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #22222a;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .goal-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Container */
+    .container {
+      padding: 14px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    /* Filter Pills */
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card.vip-border {
+      border-color: rgba(212, 175, 55, 0.35);
+      background: linear-gradient(180deg, #16151c 0%, #121216 100%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .tag.green { background: var(--green-dim); color: #6ee7b7; }
+
+    .script-box {
+      background: #09090b;
+      border: 1px solid #22222a;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.84rem;
+      color: #e4e4e7;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+      user-select: all;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #09090b; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-dark { background: var(--surface-2); border: 1px solid var(--border); color: #fff; }
+
+    /* Tasks */
+    .task {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .task.done {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.07);
+    }
+
+    .chk {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid #52525b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-weight: 900;
+      color: #09090b;
+    }
+
+    .task.done .chk {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .task-time { font-size: 0.72rem; color: var(--gold-light); font-weight: 800; }
+    .task-name { font-size: 0.9rem; font-weight: 800; color: #fff; }
+    .task.done .task-name { text-decoration: line-through; color: var(--muted); }
+    .task-desc { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    /* Inputs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+
+    input, select {
+      width: 100%;
+      padding: 10px 11px;
+      background: #09090b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input:focus, select:focus { border-color: var(--gold); }
+
+    /* Leads */
+    .lead-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lead-info h4 { font-size: 0.9rem; color: #fff; }
+    .lead-info p { font-size: 0.74rem; color: var(--muted); }
+
+    .lead-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .st-btn {
+      padding: 6px 9px;
+      border-radius: 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .st-0 { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .st-1 { background: var(--gold-dim); color: var(--gold-light); }
+    .st-2 { background: var(--green-dim); color: #6ee7b7; }
+
+    .ico-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ico-wa { background: rgba(22, 163, 74, 0.2); color: #4ade80; }
+    .ico-del { background: rgba(239, 68, 68, 0.15); color: #f87171; font-weight: 900; }
+
+    /* Bottom Nav */
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 18, 22, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 11px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-btn .ico { font-size: 1.18rem; }
+    .nav-btn.active { color: var(--gold-light); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(15px);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #09090b;
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="vip-crown">VIP</span>
+        <span class="app-title">غرفة تسويق Listening Pro</span>
+      </div>
+      <button class="quick-copy" onclick="copyAppLink()">🔗 رابط التطبيق</button>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-row">
+        <span>الهدف الشهري: <strong class="goal-money" id="revDisplay">0 ج.م</strong> <span style="color:var(--muted)" id="goalTargetText">/ 3,000 ج.م</span></span>
+        <button class="goal-switch" onclick="toggleGoal()" id="goalSwitchBtn">تغيير لـ 5,000 ⇄</button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="goalFill"></div>
+      </div>
+      <div class="goal-sub">
+        <span id="salesCountText">0 مبيعات مكتملة</span>
+        <span id="remainingText">فاضل 30 بيعة للهدف</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- 1. الروتين اليومي -->
+    <div id="tab-routine" class="section active">
+      <div class="sec-head">
+        <span class="sec-title">⚡ خطة التنفيذ اليومي (3 خطوات)</span>
+        <button onclick="resetTasks()" style="background:none;border:none;color:var(--gold-light);font-size:0.75rem;font-weight:800;cursor:pointer;">تصفير اليوم ↻</button>
+      </div>
+
+      <div class="task" id="task-0" onclick="toggleTask(0)">
+        <div class="chk" id="chk-0"></div>
+        <div>
+          <div class="task-time">🕒 3:00 العصر — النشر اليومي</div>
+          <div class="task-name">انشر بوست واحد في 3 جروبات إنجليزي</div>
+          <div class="task-desc">انسخ بوست من تبويب «البوستات» وحط معاه صورتين واضحين من شاشات التطبيق.</div>
+        </div>
+      </div>
+
+      <div class="task" id="task-1" onclick="toggleTask(1)">
+        <div class="chk" id="chk-1"></div>
+        <div>
+          <div class="task-time">🕣 8:30 بالليل — تجميع العملاء</div>
+          <div class="task-name">رد على كل «تم» وابعت رابط Uptodown</div>
+          <div class="task-desc">رد في الكومنت عشان البوست يترفع، وابعت الرابط خاص، وسجّل العميل في تبويب «العملاء».</div>
+        </div>
+      </div>
+
+      <div class="task" id="task-2" onclick="toggleTask(2)">
+        <div class="chk" id="chk-2"></div>
+        <div>
+          <div class="task-time">🕙 10:00 بالليل — قفل البيع</div>
+          <div class="task-name">متابعة عملاء امبارح بالاسم</div>
+          <div class="task-desc">استخدم «مولّد الردود الذكي» وابعت رسالة المتابعة وعرض الـ 100 ج.م على فودافون كاش.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="card-top">
+          <div class="card-title">⚙️ بياناتك المدمجة (تقدر تعدلها أي وقت)</div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>فودافون كاش / واتساب:</label>
+            <input type="text" id="setVf" oninput="saveSettings()" />
+          </div>
+          <div class="field">
+            <label>سعر التطبيق (ج.م):</label>
+            <input type="number" id="setAppPrice" oninput="saveSettings()" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>سعر الموسوعة (ج.م):</label>
+            <input type="number" id="setBookPrice" oninput="saveSettings()" />
+          </div>
+          <div class="field">
+            <label>سعر الباقة المجمعة (ج.م):</label>
+            <input type="number" id="setBundlePrice" oninput="saveSettings()" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. بنك البوستات -->
+    <div id="tab-posts" class="section">
+      <div class="sec-head">
+        <span class="sec-title">📢 بنك البوستات الجاهزة</span>
+      </div>
+      <div class="pills" id="postFilters">
+        <button class="pill active" onclick="filterPosts('all', this)">الكل</button>
+        <button class="pill" onclick="filterPosts('app', this)">تطبيق الاستماع</button>
+        <button class="pill" onclick="filterPosts('book', this)">موسوعة 6,000 جملة</button>
+        <button class="pill" onclick="filterPosts('bundle', this)">الباقة المجمعة 🔥</button>
+      </div>
+      <div id="postsList"></div>
+    </div>
+
+    <!-- 3. مولّد الردود والواتساب -->
+    <div id="tab-scripts" class="section">
+      <div class="sec-head">
+        <span class="sec-title">💬 مولّد الردود الذكي + واتساب</span>
+      </div>
+
+      <div class="card vip-border">
+        <div class="grid-2">
+          <div class="field" style="margin-bottom:0;">
+            <label>اسم العميل (بيتكتب في الرد):</label>
+            <input type="text" id="custName" placeholder="مثال: أحمد" oninput="renderScripts()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>رقمه واتساب (اختياري):</label>
+            <input type="tel" id="custPhone" placeholder="010xxxxxxxx" />
+          </div>
+        </div>
+      </div>
+
+      <div id="scriptsList"></div>
+    </div>
+
+    <!-- 4. متابع العملاء VIP CRM -->
+    <div id="tab-crm" class="section">
+      <div class="sec-head">
+        <span class="sec-title">💰 تسجيل عميل جديد</span>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field">
+            <label>اسم العميل:</label>
+            <input type="text" id="leadName" placeholder="مثال: كريم علي" />
+          </div>
+          <div class="field">
+            <label>رقم الواتساب (اختياري):</label>
+            <input type="tel" id="leadPhone" placeholder="010xxxxxxxx" />
+          </div>
+        </div>
+        <div class="field">
+          <label>مهتم بإيه؟</label>
+          <select id="leadProduct">
+            <option value="app">تطبيق American Listening Pro (100 ج.م)</option>
+            <option value="book">موسوعة الـ 6,000 جملة (100 ج.م)</option>
+            <option value="bundle">الباقة المجمعة: التطبيق + الموسوعة (150 ج.م)</option>
+          </select>
+        </div>
+        <button class="btn btn-gold" onclick="addLead()">+ إضافة العميل للمتابعة</button>
+      </div>
+
+      <div class="sec-head" style="margin-top:14px;">
+        <span class="sec-title">قائمة العملاء (اضغط على الحالة لتغييرها)</span>
+      </div>
+      <div class="pills" id="crmFilters">
+        <button class="pill active" onclick="filterLeads('all', this)">الكل</button>
+        <button class="pill" onclick="filterLeads(0, this)">بعتله الرابط</button>
+        <button class="pill" onclick="filterLeads(1, this)">مهتم 🔥</button>
+        <button class="pill" onclick="filterLeads(2, this)">اشترى ✅</button>
+      </div>
+      <div id="leadsList"></div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="nav">
+    <button class="nav-btn active" onclick="switchTab('routine', this)">
+      <span class="ico">⚡</span><span>اليومي</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('posts', this)">
+      <span class="ico">📢</span><span>البوستات</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('scripts', this)">
+      <span class="ico">💬</span><span>الردود</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('crm', this)">
+      <span class="ico">💰</span><span>العملاء</span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ بنجاح ✅</div>
+
+  <script>
+    const APP_LINK = "https://com-americanlistening-pro.en.uptodown.com/android";
+
+    let state = JSON.parse(localStorage.getItem("alp_vip_v2")) || {
+      vfcash: "01098872363",
+      appPrice: 100,
+      bookPrice: 100,
+      bundlePrice: 150,
+      goal: 3000,
+      tasks: [false, false, false],
+      leads: []
+    };
+
+    let currentPostFilter = "all";
+    let currentLeadFilter = "all";
+
+    function saveState() {
+      localStorage.setItem("alp_vip_v2", JSON.stringify(state));
+      updateStats();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, msg = "تم النسخ! الصق وابعت فوراً ✅") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function copyAppLink() {
+      copyText(APP_LINK, "تم نسخ رابط Uptodown ✅");
+    }
+
+    function sendWhatsApp(text, customPhone = "") {
+      let phone = (customPhone || document.getElementById("custPhone").value || "").replace(/\D/g, "");
+      if (phone.startsWith("01") && phone.length === 11) phone = "2" + phone;
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      btn.classList.add("active");
+      if (id === "scripts") renderScripts();
+    }
+
+    // Goal Switcher
+    function toggleGoal() {
+      state.goal = state.goal === 3000 ? 5000 : 3000;
+      saveState();
+      showToast(`تم ضبط الهدف الشهري على ${state.goal.toLocaleString()} ج.م 🎯`);
+    }
+
+    // Tasks
+    function renderTasks() {
+      state.tasks.forEach((done, i) => {
+        document.getElementById("task-" + i).classList.toggle("done", done);
+        document.getElementById("chk-" + i).textContent = done ? "✓" : "";
+      });
+    }
+
+    function toggleTask(i) {
+      state.tasks[i] = !state.tasks[i];
+      saveState();
+      renderTasks();
+    }
+
+    function resetTasks() {
+      state.tasks = [false, false, false];
+      saveState();
+      renderTasks();
+      showToast("تم تصفير مهام اليوم ↻");
+    }
+
+    // Settings
+    function saveSettings() {
+      state.vfcash = document.getElementById("setVf").value.trim() || "01098872363";
+      state.appPrice = Number(document.getElementById("setAppPrice").value) || 100;
+      state.bookPrice = Number(document.getElementById("setBookPrice").value) || 100;
+      state.bundlePrice = Number(document.getElementById("setBundlePrice").value) || 150;
+      saveState();
+      renderPosts();
+      renderScripts();
+    }
+
+    // Posts
+    function getPosts() {
+      return [
+        {
+          cat: "app",
+          title: "بوست الـ 5 كلمات (أقوى تفاعل في الجروبات)",
+          tag: "تطبيق الاستماع",
+          text: `5 كلمات إنجليزي طول عمرنا بننطقهم غلط في المدرسة:
+1. Water بتتنطق (وادر) بـ D خفيفة.
+2. Internet بيطيروا الـ T الأولى وتبقى (إنرنت).
+3. Better بتتنطق (بيدر).
+4. I don't know بتتنطق (آيدونو).
+5. What are you doing بتتنطق (واريو دوينج).
+
+عشان كده بنفهم القراءة وبنضيع في الاستماع! جمعت كل قواعد «إنجليزي الشارع» دي مع اختبارات صوتية من A1 لـ B2 في تطبيق أندرويد مجاني للتجربة اسمه American Listening Pro.
+اللي عايز رابط التحميل يكتب «تم» وهبعتهوله فوراً 👇`
+        },
+        {
+          cat: "app",
+          title: "بوست إنترفيو الكول سنتر واختبار Versant",
+          tag: "جروبات كول سنتر",
+          text: `لو بتجهز لإنترفيو كول سنتر أو اختبار الـ Versant ومشكلتك إنك بتتلخبط لما تسمع الأكسنت الأمريكي السريع..
+جرب تخصص 15 دقيقة يومياً تدريب استماع حقيقي على اختصارات الشارع والـ Flap-T، هتلاقي فرق ضخم في ودنك خلال أسبوع واحد.
+
+عملت تطبيق أندرويد مخصص للاستماع الأمريكي وتدريب الأذن من A1 لـ B2 (فيه نسخة مجانية للتجربة).
+اللي محتاجه يكتب «تم» وهبعتله الرابط في رسالة فوراً 👇`
+        },
+        {
+          cat: "book",
+          title: "بوست موسوعة أهم 6,000 جملة أمريكية",
+          tag: "الموسوعة",
+          text: `لو بتحفظ كلمات إنجليزي مفردة وبتنساها وقت الكلام.. الحل إنك تحفظ «جمل كاملة» بتتقال في الحياة اليومية!
+جمعتلك «موسوعة أهم 6,000 جملة أمريكية» (12 كتاب PDF متدرجين من A1 لـ C1) + مشغل صوتي أمريكي أصلي عشان تسمع النطق الصح وتكرره.
+
+اللي عايز عينة مجانية وتفاصيل الموسوعة يكتب «تم» في كومنت وهبعتهاله فوراً 👇`
+        },
+        {
+          cat: "bundle",
+          title: "بوست العرض الذهبي (التطبيق + الموسوعة)",
+          tag: "عرض VIP 🔥",
+          text: `🔥 العرض الأقوى لتطوير الإنجليزي الأمريكي من الصفر للاحتراف 🔥
+بدل ما تدفع آلاف في كورسات.. جمعتلك باقة كاملة مدى الحياة:
+✅ تفعيل تطبيق American Listening Pro (كل المستويات + معمل اللهجة + قواعد الشارع).
+✅ موسوعة أهم 6,000 جملة أمريكية PDF (12 كتاب) + الصوتيات الأمريكية.
+
+الباقة كلها مع بعض بـ ${state.bundlePrice} ج.م بس تدفعها مرة واحدة مدى الحياة!
+جرب التطبيق مجاناً الأول من هنا:
+${APP_LINK}
+
+وللحجز والتفعيل الفوري ابعتلي رسالة أو واتساب على: ${state.vfcash} 📩`
+        }
+      ];
+    }
+
+    let renderedPosts = [];
+    function filterPosts(cat, btn) {
+      currentPostFilter = cat;
+      document.querySelectorAll("#postFilters .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const all = getPosts();
+      renderedPosts = currentPostFilter === "all" ? all : all.filter(p => p.cat === currentPostFilter);
+      document.getElementById("postsList").innerHTML = renderedPosts.map((p, idx) => `
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">${p.title}</div>
+            <span class="tag">${p.tag}</span>
+          </div>
+          <div class="script-box">${p.text}</div>
+          <button class="btn btn-gold" onclick="copyText(renderedPosts[${idx}].text)">📋 نسخ البوست</button>
+        </div>
+      `).join("");
+    }
+
+    // Smart Scripts
+    let currentScripts = [];
+    function renderScripts() {
+      const name = document.getElementById("custName").value.trim();
+      const greet = name ? `أهلاً بيك يا ${name} 👋` : `أهلاً بيك 👋`;
+      const vf = state.vfcash;
+
+      currentScripts = [
+        {
+          title: "1. الرد في الكومنت (لرفع البوست)",
+          tag: "كومنت",
+          text: `بعتلك الرابط في الرسايل يا بطل 📩 بالتوفيق!`
+        },
+        {
+          title: "2. إرسال رابط التحميل (أول رسالة)",
+          tag: "رابط التطبيق",
+          text: `${greet}
+ده رابط تحميل تطبيق American Listening Pro للأندرويد مباشرة من متجر Uptodown:
+${APP_LINK}
+
+جرّب الدروس المجانية وقولي رأيك في الصوت والشرح، ولو حبيت تفتح كل المستويات مدى الحياة قولي وهبعتلك تفاصيل التفعيل.`
+        },
+        {
+          title: `3. قفل بيعة التطبيق (${state.appPrice} ج.م فودافون كاش)`,
+          tag: "بيع 🔥",
+          green: true,
+          text: `${greet}
+تفعيل باقة PRO مدى الحياة في تطبيق American Listening Pro (كل المستويات من A1 لـ B2 + معمل اللهجة + قواعد الشارع + مختبر القراءة) بـ ${state.appPrice} ج.م بس تدفعها مرة واحدة بدون أي اشتراك شهري.
+
+🎁 وعليها هدية مجانية: عينة من موسوعة أهم 6,000 جملة أمريكية PDF.
+
+التحويل فودافون كاش على الرقم ده:
+${vf}
+
+ابعتلي سكرين شوت التحويل هنا أو على واتساب نفس الرقم وهبعتلك كود التفعيل في نفس الدقيقة ✅`
+        },
+        {
+          title: `4. عرض الباقة المجمعة (${state.bundlePrice} ج.م)`,
+          tag: "زيادة ربح 💎",
+          green: true,
+          text: `${greet}
+بما إنك مهتم تطور مستواك بجد، عندي ليك عرض VIP ممتاز:
+تقدر تاخد تفعيل تطبيق American Listening Pro مدى الحياة + موسوعة أهم 6,000 جملة أمريكية كاملة (12 كتاب PDF بالصوت) الاتنين مع بعض بـ ${state.bundlePrice} ج.م بس بدل ${state.appPrice + state.bookPrice} ج.م!
+
+التحويل فودافون كاش على: ${vf} والتسليم والتفعيل فوري ✅`
+        },
+        {
+          title: "5. رسالة المتابعة (الساعة 10 بالليل)",
+          tag: "متابعة",
+          text: `مساء الخير ${name ? "يا " + name + " " : ""}👋
+إيه رأيك في تطبيق American Listening بعد ما جربته؟
+لو عجبك وحابب تفتح كل المستويات مدى الحياة بـ ${state.appPrice} ج.م بس (تحويل فودافون كاش)، قولي وأبعتلك التفعيل فوراً.`
+        },
+        {
+          title: "6. الرد على اعتراض: «غالي / ليه مش مجاني؟»",
+          tag: "اعتراض",
+          text: `الـ ${state.appPrice} ج.م بتدفعها مرة واحدة مدى الحياة مش كل شهر، يعني أقل من تمن حصة واحدة أو خروجة، ومعاها تحديثات ومستويات كاملة من A1 لـ B2. وكمان الجزء المجاني مفتوح قدامك تجربه الأول قبل ما تدفع جنيه عشان تتأكد من الجودة بنفسك.`
+        },
+        {
+          title: "7. الرد على اعتراض: «مشكلة تثبيت الـ APK»",
+          tag: "دعم فني",
+          text: `ده طبيعي جداً مع أي تطبيق خارج جوجل بلاي. لما تضغط على الملف هيظهرلك «تثبيت من مصادر غير معروفة»، اضغط الإعدادات -> فعّل «السماح من هذا المصدر» -> ارجع واضغط تثبيت، وهيفتح معاك في ثانية ✅`
+        }
+      ];
+
+      document.getElementById("scriptsList").innerHTML = currentScripts.map((s, idx) => `
+        <div class="card ${s.green ? 'vip-border' : ''}">
+          <div class="card-top">
+            <div class="card-title">${s.title}</div>
+            <span class="tag ${s.green ? 'green' : ''}">${s.tag}</span>
+          </div>
+          <div class="script-box">${s.text}</div>
+          <div class="btn-row">
+            <button class="btn btn-gold" onclick="copyText(currentScripts[${idx}].text)">📋 نسخ الرد</button>
+            <button class="btn btn-wa" onclick="sendWhatsApp(currentScripts[${idx}].text)">💬 واتساب</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // CRM
+    const stLabels = ["بعتله الرابط", "مهتم 🔥", "اشترى ✅"];
+    const prodNames = { app: "تطبيق الاستماع", book: "موسوعة 6,000 جملة", bundle: "الباقة المجمعة" };
+
+    function getProductPrice(prod) {
+      if (prod === "book") return state.bookPrice;
+      if (prod === "bundle") return state.bundlePrice;
+      return state.appPrice;
+    }
+
+    function addLead() {
+      const name = document.getElementById("leadName").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim();
+      const product = document.getElementById("leadProduct").value;
+      if (!name) return showToast("اكتب اسم العميل الأول!");
+
+      state.leads.unshift({
+        id: Date.now(),
+        name,
+        phone,
+        product,
+        status: 0,
+        date: new Date().toLocaleDateString("ar-EG")
+      });
+
+      document.getElementById("leadName").value = "";
+      document.getElementById("leadPhone").value = "";
+      saveState();
+      renderLeads();
+      showToast("تم تسجيل العميل ✅");
+    }
+
+    function cycleLead(id) {
+      const l = state.leads.find(x => x.id === id);
+      if (!l) return;
+      l.status = (l.status + 1) % 3;
+      saveState();
+      renderLeads();
+      if (l.status === 2) showToast("مبروك البيعة! 🎉 زاد رصيدك");
+    }
+
+    function delLead(id) {
+      state.leads = state.leads.filter(x => x.id !== id);
+      saveState();
+      renderLeads();
+    }
+
+    function msgLead(id) {
+      const l = state.leads.find(x => x.id === id);
+      if (!l) return;
+      const text = `أهلاً بيك يا ${l.name} 👋 إيه رأيك في تطبيق American Listening بعد ما جربته؟ لو حابب تفتح باقة PRO مدى الحياة بـ ${getProductPrice(l.product)} ج.م بس قولي وهبعتلك التفعيل فوراً.`;
+      sendWhatsApp(text, l.phone);
+    }
+
+    function filterLeads(f, btn) {
+      currentLeadFilter = f;
+      document.querySelectorAll("#crmFilters .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderLeads();
+    }
+
+    function renderLeads() {
+      const list = currentLeadFilter === "all"
+        ? state.leads
+        : state.leads.filter(l => l.status === currentLeadFilter);
+
+      const container = document.getElementById("leadsList");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:0.84rem;">مفيش عملاء في القسم ده حالياً.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(l => `
+        <div class="lead-item">
+          <div class="lead-info">
+            <h4>${l.name}</h4>
+            <p>${prodNames[l.product]} (${getProductPrice(l.product)} ج.م) • ${l.date}</p>
+          </div>
+          <div class="lead-right">
+            <button class="st-btn st-${l.status}" onclick="cycleLead(${l.id})">${stLabels[l.status]}</button>
+            <button class="ico-btn ico-wa" onclick="msgLead(${l.id})" title="واتساب">💬</button>
+            <button class="ico-btn ico-del" onclick="delLead(${l.id})" title="حذف">×</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateStats() {
+      const soldLeads = state.leads.filter(l => l.status === 2);
+      const revenue = soldLeads.reduce((sum, l) => sum + getProductPrice(l.product), 0);
+      const pct = Math.min(100, Math.round((revenue / state.goal) * 100));
+      const remainingMoney = Math.max(0, state.goal - revenue);
+      const remainingSales = Math.ceil(remainingMoney / (state.appPrice || 100));
+
+      document.getElementById("revDisplay").textContent = revenue.toLocaleString() + " ج.م";
+      document.getElementById("goalTargetText").textContent = `/ ${state.goal.toLocaleString()} ج.م`;
+      document.getElementById("goalSwitchBtn").textContent = state.goal === 3000 ? "تغيير لـ 5,000 ⇄" : "تغيير لـ 3,000 ⇄";
+      document.getElementById("goalFill").style.width = pct + "%";
+      document.getElementById("salesCountText").textContent = `${soldLeads.length} مبيعات (${pct}%)`;
+      document.getElementById("remainingText").textContent = remainingMoney === 0
+        ? "🎉 مبروك! حققت الهدف!"
+        : `فاضل ${remainingSales} بيعة للهدف`;
+    }
+
+    // Init
+    document.getElementById("setVf").value = state.vfcash;
+    document.getElementById("setAppPrice").value = state.appPrice;
+    document.getElementById("setBookPrice").value = state.bookPrice;
+    document.getElementById("setBundlePrice").value = state.bundlePrice;
+    renderTasks();
+    renderPosts();
+    renderScripts();
+    renderLeads();
+    updateStats();
+  </script>
+</body>
+</html>

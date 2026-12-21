@@ -3,32 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#05070e" />
-  <title>American Listening Pro — Ultra UI</title>
+  <meta name="theme-color" content="#030407" />
+  <title>American Listening Pro — Luxury Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #05070e;
-      --glass: rgba(19, 25, 42, 0.65);
-      --glass-strong: rgba(24, 32, 54, 0.85);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-light: rgba(255, 255, 255, 0.16);
-      --gold: #f59e0b;
-      --gold-2: #fde047;
+      --bg: #030407;
+      --card: rgba(14, 17, 26, 0.78);
+      --card-solid: #0c0f17;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-top: rgba(255, 255, 255, 0.16);
+      --gold: #d4af37;
+      --gold-light: #f6e092;
+      --gold-dark: #9a7418;
       --cyan: #38bdf8;
       --indigo: #6366f1;
       --emerald: #10b981;
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #8b95a9;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      font-family: 'Cairo', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     body {
@@ -36,36 +38,45 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 90px;
+      padding-bottom: 105px;
     }
 
-    /* Animated Ambient Orbs */
-    .ambient {
+    /* Subtle Luxury Noise Texture + Ambient Lighting */
+    body::before {
+      content: "";
       position: fixed;
       inset: 0;
-      overflow: hidden;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0);
+      background-size: 24px 24px;
       pointer-events: none;
       z-index: 0;
     }
-    .orb {
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .glow {
       position: absolute;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.35;
-      animation: floatOrb 12s ease-in-out infinite alternate;
+      filter: blur(110px);
+      opacity: 0.28;
+      animation: drift 14s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 280px; height: 280px; background: #1d4ed8; top: -80px; right: -60px; }
-    .orb-2 { width: 240px; height: 240px; background: #b45309; bottom: 10%; left: -70px; animation-delay: -5s; }
-    .orb-3 { width: 200px; height: 200px; background: #0f766e; top: 45%; right: 20%; opacity: 0.22; animation-delay: -8s; }
+    .g1 { width: 320px; height: 320px; background: #d4af37; top: -130px; right: -80px; }
+    .g2 { width: 300px; height: 300px; background: #2563eb; bottom: -60px; left: -100px; animation-delay: -6s; }
+    .g3 { width: 220px; height: 220px; background: #0d9488; top: 42%; right: -60px; opacity: 0.16; }
 
-    @keyframes floatOrb {
+    @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(25px, 35px) scale(1.15); }
+      100% { transform: translate(20px, 30px) scale(1.18); }
     }
 
-    /* Container & Views */
-    .app-shell {
-      max-width: 480px;
+    .shell {
+      max-width: 460px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
@@ -73,598 +84,820 @@
 
     .view {
       display: none;
-      padding: 16px;
-      animation: viewEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 18px 16px;
+      animation: slideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .view.active { display: block; }
 
-    @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Top Header */
-    .top-bar {
+    /* Header */
+    .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .logo-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #171c2b, #080a10);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
-      position: relative;
     }
-    .logo-bars { display: flex; align-items: center; gap: 2.5px; height: 18px; }
-    .logo-bars span {
-      width: 3px;
-      border-radius: 99px;
-      background: linear-gradient(180deg, var(--cyan), var(--indigo));
-      animation: miniWave 1.2s ease-in-out infinite;
-    }
-    .logo-bars span:nth-child(1) { height: 8px; animation-delay: 0s; }
-    .logo-bars span:nth-child(2) { height: 16px; animation-delay: 0.2s; }
-    .logo-bars span:nth-child(3) { height: 12px; animation-delay: 0.4s; }
-    .logo-bars span:nth-child(4) { height: 18px; animation-delay: 0.1s; }
-
-    @keyframes miniWave {
-      0%, 100% { transform: scaleY(0.5); }
-      50% { transform: scaleY(1); }
+    .brand h1 { font-size: 1.02rem; font-weight: 900; letter-spacing: -0.2px; line-height: 1.2; }
+    .brand span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      margin-top: 2px;
     }
 
-    .brand-title { font-size: 1.05rem; font-weight: 900; line-height: 1.2; }
-    .brand-sub { font-size: 0.68rem; color: var(--cyan); font-weight: 700; letter-spacing: 0.6px; }
-
-    .stats-row { display: flex; gap: 7px; align-items: center; }
-    .stat-chip {
-      background: var(--glass);
+    .hud-chips { display: flex; gap: 8px; }
+    .chip {
+      background: rgba(15, 19, 30, 0.85);
       backdrop-filter: blur(14px);
-      border: 1px solid var(--border-light);
-      padding: 5px 10px;
+      border: 1px solid var(--border-top);
+      padding: 6px 11px;
       border-radius: 99px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.76rem;
       font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
-    .flame { display: inline-block; animation: pulseFlame 1.5s infinite; }
-    @keyframes pulseFlame { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
 
-    /* Shimmering PRO Banner */
-    .hero-card {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 22px;
-      padding: 16px;
-      margin-bottom: 18px;
+    /* ================= LUXURY BLACK METAL VIP CARD ================= */
+    .metal-card {
+      background: linear-gradient(135deg, #161a26 0%, #0a0c12 52%, #141218 100%);
+      border-radius: 26px;
+      padding: 20px;
+      margin-bottom: 22px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(246, 224, 146, 0.25);
     }
 
-    .hero-card::after {
+    /* Diagonal Metallic Foil Sheen */
+    .metal-card::before {
       content: "";
       position: absolute;
-      top: 0;
+      top: -50%;
       left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-      transform: skewX(-25deg);
-      animation: shimmer 5s infinite;
+      width: 55%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(246, 224, 146, 0.11), transparent);
+      transform: rotate(25deg);
+      animation: foilSweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
     }
-    @keyframes shimmer { 0% { left: -120%; } 40%, 100% { left: 160%; } }
-
-    .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .pro-pill {
-      background: linear-gradient(135deg, var(--gold-2), var(--gold));
-      color: #05070e;
-      font-size: 0.72rem;
-      font-weight: 900;
-      padding: 4px 11px;
-      border-radius: 99px;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    @keyframes foilSweep {
+      0% { left: -120%; }
+      38%, 100% { left: 165%; }
     }
-    .rank-txt { font-size: 0.78rem; color: var(--emerald); font-weight: 800; }
 
-    .prog-label { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 6px; }
-    .prog-track { height: 9px; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; }
-    .prog-fill {
-      height: 100%;
-      width: 68%;
-      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--gold));
-      border-radius: 99px;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
-      animation: growBar 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @keyframes growBar { from { width: 0%; } to { width: 68%; } }
-
-    /* Section Title */
-    .sec-title {
-      font-size: 0.92rem;
-      font-weight: 900;
-      color: #fff;
-      margin: 18px 0 11px;
+    .mc-grid {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
     }
-    .sec-sub { font-size: 0.72rem; color: var(--cyan); font-weight: 700; }
 
-    /* Bento Grid Cards */
-    .bento-grid {
+    .vip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #05060a;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 99px;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .mc-title { font-size: 1.08rem; font-weight: 900; margin-bottom: 3px; }
+    .mc-sub { font-size: 0.76rem; color: var(--muted); }
+
+    /* Circular SVG Progress Ring */
+    .ring-wrap {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+    }
+    .ring-wrap svg { transform: rotate(-90deg); width: 74px; height: 74px; }
+    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 6; }
+    .ring-fg {
+      fill: none;
+      stroke: url(#goldGrad);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 188.5;
+      stroke-dashoffset: 60;
+      animation: ringFill 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes ringFill { from { stroke-dashoffset: 188.5; } to { stroke-dashoffset: 60; } }
+    .ring-txt {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    .ring-txt small { font-size: 0.54rem; color: var(--muted); font-family: 'Cairo', sans-serif; }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0 12px;
+    }
+    .sec-head h2 { font-size: 0.94rem; font-weight: 900; color: #fff; }
+    .sec-head span { font-size: 0.72rem; color: var(--gold-light); font-weight: 700; }
+
+    /* Bento Luxury Cards */
+    .bento {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 11px;
+      gap: 12px;
     }
 
-    .bento-card {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
+    .b-card {
+      background: var(--card);
+      backdrop-filter: blur(20px);
       border: 1px solid var(--border);
-      border-top-color: var(--border-light);
-      border-radius: 20px;
-      padding: 15px 13px;
+      border-top-color: var(--border-top);
+      border-radius: 22px;
+      padding: 16px 14px;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
       position: relative;
       overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
     }
-    .bento-card:active { transform: scale(0.95); }
-    .bento-card.wide { grid-column: span 2; display: flex; align-items: center; gap: 13px; }
-    .bento-card.gold-glow { border-color: rgba(245, 158, 11, 0.35); }
+    .b-card:active { transform: scale(0.95); }
+    .b-card.featured {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(24, 30, 48, 0.9), rgba(11, 14, 22, 0.95));
+      border-color: rgba(212, 175, 55, 0.32);
+    }
 
-    .b-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+    .ico-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-shrink: 0;
+      position: relative;
     }
-    .bento-card.wide .b-ico { margin-bottom: 0; }
-    .ico-gold { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.35); }
-    .ico-cyan { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); }
-    .ico-emerald { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .ico-purple { background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.35); }
+    .b-card.featured .ico-box { margin-bottom: 0; width: 52px; height: 52px; }
 
-    .b-title { font-size: 0.88rem; font-weight: 900; color: #fff; margin-bottom: 2px; }
-    .b-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
+    .ico-gold { background: linear-gradient(145deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.04)); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-light); }
+    .ico-cyan { background: linear-gradient(145deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.04)); border: 1px solid rgba(56, 189, 248, 0.38); color: var(--cyan); }
+    .ico-indigo { background: linear-gradient(145deg, rgba(99, 102, 241, 0.22), rgba(99, 102, 241, 0.04)); border: 1px solid rgba(99, 102, 241, 0.42); color: #a5b4fc; }
+    .ico-emerald { background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.38); color: #6ee7b7; }
 
-    /* Fluency Path Card */
+    .b-title { font-size: 0.88rem; font-weight: 900; color: #fff; margin-bottom: 3px; }
+    .b-meta { font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
+    .b-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    /* Fluency Path Luxury Card */
     .path-card {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 22px;
-      padding: 16px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(12, 15, 23, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 24px;
+      padding: 18px;
       cursor: pointer;
-      transition: transform 0.16s;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+      transition: transform 0.18s;
     }
     .path-card:active { transform: scale(0.97); }
-    .path-tags { display: flex; justify-content: space-between; margin-bottom: 8px; }
-    .tag-free {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      font-size: 0.7rem;
+    .path-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .p-badge-free {
+      font-size: 0.68rem;
       font-weight: 900;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 3px 10px;
       border-radius: 99px;
     }
-    .tag-lvl {
-      background: rgba(56, 189, 248, 0.18);
+    .p-badge-lvl {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
       color: var(--cyan);
-      font-size: 0.7rem;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 99px;
+      letter-spacing: 0.8px;
     }
 
-    /* ================= LESSON PLAYER VIEW ================= */
-    .lesson-nav {
+    /* ================= LESSON PLAYER STUDIO ================= */
+    .lesson-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
     }
-    .back-btn {
-      background: var(--glass);
-      border: 1px solid var(--border-light);
+    .glass-btn {
+      background: rgba(20, 25, 38, 0.85);
+      border: 1px solid var(--border-top);
       color: #fff;
-      padding: 7px 14px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .player-card {
-      background: linear-gradient(180deg, rgba(24, 34, 58, 0.92), rgba(11, 16, 30, 0.96));
-      backdrop-filter: blur(22px);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 26px;
-      padding: 20px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .lesson-h1 { font-size: 1.25rem; font-weight: 900; text-align: center; }
-    .lesson-en { font-size: 0.84rem; color: var(--cyan); text-align: center; font-weight: 700; margin-bottom: 18px; }
-
-    /* Live Visualizer */
-    .visualizer {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      height: 54px;
-      margin-bottom: 14px;
-    }
-    .v-bar {
-      width: 5px;
-      height: 12px;
-      border-radius: 99px;
-      background: linear-gradient(180deg, var(--cyan), var(--indigo));
-      transition: height 0.12s ease;
-    }
-    .visualizer.playing .v-bar {
-      animation: eqDance 0.7s ease-in-out infinite alternate;
-    }
-    @keyframes eqDance {
-      0% { height: 10px; opacity: 0.6; }
-      100% { height: 48px; opacity: 1; }
-    }
-
-    .time-row { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-bottom: 14px; }
-
-    /* Play Controls */
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      margin-bottom: 18px;
-    }
-    .skip-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 9px 14px;
-      border-radius: 14px;
+      padding: 8px 14px;
+      border-radius: 13px;
       font-size: 0.78rem;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
     }
-    .play-main {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, var(--cyan), var(--indigo));
-      color: #fff;
-      font-size: 1.5rem;
+
+    .studio-card {
+      background: linear-gradient(180deg, rgba(20, 26, 42, 0.92), rgba(8, 10, 16, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-top-color: rgba(246, 224, 146, 0.38);
+      border-radius: 30px;
+      padding: 22px 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .st-kicker {
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .st-title { text-align: center; font-size: 1.32rem; font-weight: 900; }
+    .st-en {
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Real 60fps Canvas Wave */
+    .wave-box {
+      width: 100%;
+      height: 86px;
+      margin-bottom: 10px;
+    }
+    #waveCanvas { width: 100%; height: 100%; display: block; }
+
+    /* Interactive Scrubber */
+    .scrubber {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      margin-bottom: 7px;
+      overflow: hidden;
+    }
+    .scrubber-fill {
+      height: 100%;
+      width: 28%;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      border-radius: 99px;
+      transition: width 0.25s linear;
+    }
+    .time-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Controls */
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 20px;
+    }
+    .ctrl-sec {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-top);
+      color: #e2e8f0;
+      font-size: 0.74rem;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
-      transition: transform 0.15s;
     }
-    .play-main:active { transform: scale(0.92); }
-    .play-main.playing { animation: pulseGlow 1.6s infinite; }
-    @keyframes pulseGlow {
-      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6); }
-      70% { box-shadow: 0 0 0 18px rgba(56, 189, 248, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    .ctrl-sec:active { transform: scale(0.92); }
+
+    .play-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #05060a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.6);
+      transition: transform 0.16s;
+    }
+    .play-orb:active { transform: scale(0.91); }
+    .play-orb.playing { animation: goldPulse 1.7s infinite; }
+    @keyframes goldPulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
     }
 
-    /* Mode Chips */
-    .mode-grid {
+    /* Mode Pills */
+    .mode-pills {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 7px;
     }
-    .m-chip {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      padding: 6px 11px;
-      border-radius: 11px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .m-chip.active {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* 6-Step Segmented Tabs */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-    .step-pill {
-      background: var(--glass);
+    .m-pill {
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 9px 6px;
-      border-radius: 13px;
-      font-size: 0.74rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.72rem;
       font-weight: 800;
-      text-align: center;
       cursor: pointer;
       transition: all 0.18s;
     }
-    .step-pill.active {
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #05070e;
-      border-color: transparent;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+    .m-pill.active {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: rgba(212, 175, 55, 0.55);
+      color: var(--gold-light);
     }
 
-    .step-box {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border-light);
-      border-radius: 20px;
-      padding: 15px;
-      font-size: 0.85rem;
-    }
-
-    /* Floating Bottom Dock */
-    .dock {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 440px;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 22px;
-      padding: 8px;
+    /* 6-Step Tabs */
+    .step-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-      z-index: 100;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .dock-btn {
-      background: transparent;
-      border: none;
+    .s-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
       color: var(--muted);
-      padding: 9px;
-      border-radius: 15px;
-      font-size: 0.8rem;
+      padding: 10px 6px;
+      border-radius: 14px;
+      font-size: 0.73rem;
       font-weight: 800;
+      text-align: center;
       cursor: pointer;
       transition: all 0.2s;
     }
-    .dock-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--cyan);
+    .s-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #05060a;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .step-panel {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-top);
+      border-radius: 20px;
+      padding: 16px;
+      font-size: 0.84rem;
+      line-height: 1.7;
+    }
+
+    /* Floating Glass Dock */
+    .dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 420px;
+      background: rgba(11, 14, 22, 0.86);
+      backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 7px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      z-index: 100;
+    }
+    .dock-item {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 17px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dock-item.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.06));
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.32);
     }
   </style>
 </head>
 <body>
   <div class="ambient">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
   </div>
 
-  <div class="app-shell">
+  <!-- Shared SVG Gradients -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f6e092"/>
+        <stop offset="100%" stop-color="#d4af37"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="shell">
 
     <!-- ================= HOME VIEW ================= -->
     <section id="view-home" class="view active">
-      <div class="top-bar">
-        <div class="brand-wrap">
-          <div class="logo-box">
-            <div class="logo-bars"><span></span><span></span><span></span><span></span></div>
+      <div class="header">
+        <div class="brand">
+          <div class="emblem">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 10v4"/><path d="M8 6v12"/><path d="M12 3v18"/><path d="M16 7v10"/><path d="M20 10v4"/>
+            </svg>
           </div>
           <div>
-            <div class="brand-title">أكاديمية الاستماع الأمريكي</div>
-            <div class="brand-sub">AMERICAN LISTENING PRO</div>
+            <h1>أكاديمية الاستماع الأمريكي</h1>
+            <span>AMERICAN LISTENING PRO</span>
           </div>
         </div>
-        <div class="stats-row">
-          <div class="stat-chip"><span class="flame">🔥</span> 3</div>
-          <div class="stat-chip" style="color:var(--gold-2);">⚡ 100</div>
+
+        <div class="hud-chips">
+          <div class="chip" style="color:#fb923c;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 4-3 6-3 10a5 5 0 0 0 10 0c0-3-2-5-3-7 0 2-1 3-2 3 1-3 0-5-2-6z"/></svg>
+            3
+          </div>
+          <div class="chip" style="color:var(--gold-light);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            100 XP
+          </div>
         </div>
       </div>
 
-      <!-- Luxury Status Card -->
-      <div class="hero-card">
-        <div class="hero-top">
-          <span class="pro-pill">👑 حساب PRO مفعل</span>
-          <span class="rank-txt">🏅 الرتبة: مستكشف جديد</span>
+      <!-- Luxury Metal VIP Card -->
+      <div class="metal-card">
+        <div class="mc-grid">
+          <div>
+            <div class="vip-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h20v2H2v-2zm0-2l2-10 5 4 3-6 3 6 5-4 2 10H2z"/></svg>
+              عضوية PRO مفعّلة
+            </div>
+            <div class="mc-title">الرتبة: مستكشف جديد</div>
+            <div class="mc-sub">باقي 5 دقائق لتحقيق هدف اليوم</div>
+          </div>
+
+          <div class="ring-wrap">
+            <svg viewBox="0 0 74 74">
+              <circle class="ring-bg" cx="37" cy="37" r="30"/>
+              <circle class="ring-fg" cx="37" cy="37" r="30"/>
+            </svg>
+            <div class="ring-txt">68%<small>اليوم</small></div>
+          </div>
         </div>
-        <div class="prog-label">
-          <span>هدف اليوم (15 دقيقة استماع)</span>
-          <strong style="color:#fff;">68%</strong>
-        </div>
-        <div class="prog-track"><div class="prog-fill"></div></div>
       </div>
 
       <!-- Bento Modules -->
-      <div class="sec-title">
-        <span>الأقسام الاحترافية</span>
-        <span class="sec-sub">مصممة لسرعة الفهم ⚡</span>
+      <div class="sec-head">
+        <h2>الأقسام الاحترافية</h2>
+        <span>صوت استوديو أصلي</span>
       </div>
 
-      <div class="bento-grid">
-        <div class="bento-card gold-glow" onclick="switchView('lesson')">
-          <div class="b-ico ico-gold">⚡</div>
-          <div class="b-title">قواعد الشارع PRO</div>
-          <div class="b-desc">25 قاعدة + صوت استوديو</div>
-        </div>
-
-        <div class="bento-card" onclick="switchView('lesson')">
-          <div class="b-ico ico-cyan">📖</div>
-          <div class="b-title">مختبر القراءة</div>
-          <div class="b-desc">40 قطعة (A1-B2)</div>
-        </div>
-
-        <div class="bento-card wide" onclick="switchView('lesson')">
-          <div class="b-ico ico-purple">🇺🇸</div>
+      <div class="bento">
+        <div class="b-card featured" onclick="openView('lesson')">
+          <span class="b-tag">PRO</span>
+          <div class="ico-box ico-gold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
           <div>
-            <div class="b-title">معمل اللهجة الأمريكية (Accent Lab) 👑</div>
-            <div class="b-desc">20 سر للـ Flap-T والـ R والربط السريع في الشارع</div>
+            <div class="b-title">معمل اللهجة الأمريكية (Accent Lab)</div>
+            <div class="b-meta">20 سر للـ Flap-T والـ R وربط الكلمات في الشارع الأمريكي</div>
           </div>
         </div>
 
-        <div class="bento-card" onclick="switchView('lesson')">
-          <div class="b-ico ico-emerald">🎧</div>
-          <div class="b-title">تحديد المستوى</div>
-          <div class="b-desc">اختبار صوتي فوري</div>
+        <div class="b-card" onclick="openView('lesson')">
+          <span class="b-tag">PRO</span>
+          <div class="ico-box ico-cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="b-title">قواعد الشارع</div>
+          <div class="b-meta">25 قاعدة + صوت استوديو</div>
         </div>
 
-        <div class="bento-card" onclick="switchView('lesson')">
-          <div class="b-ico ico-gold">🏆</div>
+        <div class="b-card" onclick="openView('lesson')">
+          <span class="b-tag">PRO</span>
+          <div class="ico-box ico-indigo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="b-title">مختبر القراءة</div>
+          <div class="b-meta">40 قطعة (A1 - B2)</div>
+        </div>
+
+        <div class="b-card" onclick="openView('lesson')">
+          <div class="ico-box ico-emerald">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <div class="b-title">تحديد المستوى</div>
+          <div class="b-meta">اختبار صوتي ذكي</div>
+        </div>
+
+        <div class="b-card" onclick="openView('lesson')">
+          <span class="b-tag">PRO</span>
+          <div class="ico-box ico-gold">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
           <div class="b-title">مركز الشهادات</div>
-          <div class="b-desc">شهادة رسمية باسمك</div>
+          <div class="b-meta">شهادة رسمية باسمك</div>
         </div>
       </div>
 
       <!-- Fluency Path -->
-      <div class="sec-title">
-        <span>🎯 مسار الطلاقة الكامل</span>
+      <div class="sec-head">
+        <h2>مسار الطلاقة الكامل</h2>
+        <span>4 مستويات</span>
       </div>
 
-      <div class="path-card" onclick="switchView('lesson')">
-        <div class="path-tags">
-          <span class="tag-free">● مجاني بالكامل (40 درس)</span>
-          <span class="tag-lvl">LEVEL A1 • FREE</span>
+      <div class="path-card" onclick="openView('lesson')">
+        <div class="path-top">
+          <span class="p-badge-free">مجاني بالكامل • 40 درس</span>
+          <span class="p-badge-lvl">LEVEL A1</span>
         </div>
-        <div style="font-size:1.05rem;font-weight:900;margin-bottom:3px;">المستوى الأول: التأسيس وبناء الأذن</div>
-        <div style="font-size:0.78rem;color:var(--muted);">اضغط للبدء في الدرس 1: التعارف الأول (First Introductions) ⬅️</div>
+        <div style="font-size:1.06rem;font-weight:900;margin-bottom:4px;">المستوى الأول: التأسيس وبناء الأذن</div>
+        <div style="font-size:0.78rem;color:var(--muted);">ابدأ الآن بالدرس 1: التعارف الأول (First Introductions)</div>
       </div>
     </section>
 
-    <!-- ================= LESSON PLAYER VIEW ================= -->
+    <!-- ================= LESSON STUDIO VIEW ================= -->
     <section id="view-lesson" class="view">
-      <div class="lesson-nav">
-        <button class="back-btn" onclick="switchView('home')">→ الدروس</button>
-        <div style="font-size:0.84rem;font-weight:900;color:var(--cyan);">A1 • الدرس 1</div>
-        <div class="stat-chip" style="color:var(--gold-2);">⚡ 100</div>
+      <div class="lesson-bar">
+        <button class="glass-btn" onclick="openView('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          الرئيسية
+        </button>
+        <div class="chip" style="color:var(--gold-light);">LEVEL A1 • LESSON 01</div>
       </div>
 
-      <div class="player-card">
-        <div class="lesson-h1">التعارف الأول</div>
-        <div class="lesson-en">First Introductions</div>
+      <div class="studio-card">
+        <div class="st-kicker">STUDIO MASTER AUDIO</div>
+        <div class="st-title">التعارف الأول</div>
+        <div class="st-en">First Introductions</div>
 
-        <!-- Animated Visualizer -->
-        <div class="visualizer" id="viz"></div>
+        <!-- 60fps Liquid Wave Visualizer -->
+        <div class="wave-box">
+          <canvas id="waveCanvas"></canvas>
+        </div>
 
-        <div class="time-row">
-          <span id="curTime">0:00</span>
+        <div class="scrubber"><div class="scrubber-fill" id="scrubFill"></div></div>
+        <div class="time-meta">
+          <span id="timeCur">1:22</span>
           <span>4:55</span>
         </div>
 
-        <div class="controls">
-          <button class="skip-btn">⏪ 10ث</button>
-          <button class="play-main" id="playBtn" onclick="togglePlay()">▶</button>
-          <button class="skip-btn">10ث ⏩</button>
+        <div class="ctrl-row">
+          <button class="ctrl-sec" onclick="tapSound()">-10s</button>
+          <button class="play-orb" id="playOrb" onclick="toggleAudio()">
+            <svg id="playSvg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+          <button class="ctrl-sec" onclick="tapSound()">+10s</button>
         </div>
 
-        <div class="mode-grid">
-          <button class="m-chip" onclick="this.classList.toggle('active')">0.75x</button>
-          <button class="m-chip active" onclick="this.classList.toggle('active')">1.0x</button>
-          <button class="m-chip" onclick="this.classList.toggle('active')">🚗 مواصلات</button>
-          <button class="m-chip" onclick="this.classList.toggle('active')">🌙 نوم</button>
-          <button class="m-chip" onclick="this.classList.toggle('active')">📶 بدون نت</button>
-          <button class="m-chip" onclick="this.classList.toggle('active')">🔁 A-B</button>
+        <div class="mode-pills">
+          <button class="m-pill" onclick="togglePill(this)">0.75x</button>
+          <button class="m-pill active" onclick="togglePill(this)">1.0x</button>
+          <button class="m-pill" onclick="togglePill(this)">1.25x</button>
+          <button class="m-pill" onclick="togglePill(this)">وضع المواصلات</button>
+          <button class="m-pill" onclick="togglePill(this)">وضع النوم</button>
+          <button class="m-pill" onclick="togglePill(this)">بدون نت</button>
         </div>
       </div>
 
-      <!-- 6 Steps -->
-      <div class="steps-grid" id="stepsGrid">
-        <div class="step-pill active" onclick="pickStep(0, this)">1. الاستماع</div>
-        <div class="step-pill" onclick="pickStep(1, this)">2. فخاخ النطق</div>
-        <div class="step-pill" onclick="pickStep(2, this)">3. النص</div>
-        <div class="step-pill" onclick="pickStep(3, this)">4. ترديد AI</div>
-        <div class="step-pill" onclick="pickStep(4, this)">5. الاختبار</div>
-        <div class="step-pill" onclick="pickStep(5, this)">6. إملاء 👑</div>
+      <!-- 6-Step Navigation -->
+      <div class="step-grid">
+        <div class="s-btn active" onclick="setStep(0, this)">1. الاستماع</div>
+        <div class="s-btn" onclick="setStep(1, this)">2. فخاخ النطق</div>
+        <div class="s-btn" onclick="setStep(2, this)">3. النص</div>
+        <div class="s-btn" onclick="setStep(3, this)">4. ترديد AI</div>
+        <div class="s-btn" onclick="setStep(4, this)">5. الاختبار</div>
+        <div class="s-btn" onclick="setStep(5, this)">6. الإملاء</div>
       </div>
 
-      <div class="step-box" id="stepContent">
-        <strong style="color:var(--cyan);display:block;margin-bottom:4px;">🎧 الخطوة 1: الاستماع الأعمى</strong>
-        <span style="color:var(--muted);">اسمع الحوار بالسرعة الأمريكية الطبيعية أولاً بدون فتح النص عشان تدرّب ودنك صح.</span>
+      <div class="step-panel" id="stepPanel">
+        <strong style="color:var(--gold-light);display:block;margin-bottom:4px;">الخطوة 1: الاستماع الأعمى (Blind Listening)</strong>
+        <span style="color:var(--muted);">اسمع الحوار بالسرعة الأمريكية الطبيعية أولاً بدون فتح النص عشان تدرب ودنك تلقط الكلام الحقيقي بدون اعتماد على العين.</span>
       </div>
     </section>
 
   </div>
 
   <!-- Floating Glass Dock -->
-  <div class="dock">
-    <button class="dock-btn active" id="dock-home" onclick="switchView('home')">🏠 الأكاديمية</button>
-    <button class="dock-btn" id="dock-lesson" onclick="switchView('lesson')">🎧 مشغّل الدرس</button>
-  </div>
+  <nav class="dock">
+    <button class="dock-item active" id="d-home" onclick="openView('home')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      الأكاديمية
+    </button>
+    <button class="dock-item" id="d-lesson" onclick="openView('lesson')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      استوديو الدرس
+    </button>
+  </nav>
 
   <script>
-    // Build 22 Visualizer Bars with random animation delays
-    const viz = document.getElementById("viz");
-    for (let i = 0; i < 22; i++) {
-      const b = document.createElement("div");
-      b.className = "v-bar";
-      b.style.animationDelay = (Math.random() * 0.65).toFixed(2) + "s";
-      b.style.height = (10 + Math.floor(Math.random() * 14)) + "px";
-      viz.appendChild(b);
+    // Subtle Tactile Click Sound (Web Audio API)
+    let audioCtx = null;
+    function tapSound() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.05);
+      } catch (e) {}
     }
 
-    let playing = false;
-    function togglePlay() {
-      playing = !playing;
-      const btn = document.getElementById("playBtn");
-      btn.textContent = playing ? "⏸" : "▶";
-      btn.classList.toggle("playing", playing);
-      viz.classList.toggle("playing", playing);
-    }
-
-    function switchView(name) {
+    function openView(name) {
+      tapSound();
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".dock-item").forEach(b => b.classList.remove("active"));
       document.getElementById("view-" + name).classList.add("active");
-      document.getElementById("dock-" + name).classList.add("active");
+      document.getElementById("d-" + name).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (name === "lesson") resizeCanvas();
     }
 
-    const stepTexts = [
-      ["🎧 الخطوة 1: الاستماع الأعمى", "اسمع الحوار بالسرعة الأمريكية الطبيعية أولاً بدون فتح النص عشان تدرّب ودنك صح."],
-      ["⚠️ الخطوة 2: فخاخ النطق", "هنا بنوضحلك الكلمات اللي الأمريكان خطفوها أو دمجوا حروفها زي (Nice to meet ya)."],
-      ["📄 الخطوة 3: النص والترجمة", "اقرأ الحوار كامل مع الترجمة المصرية الدقيقة وتظليل الكلمات أثناء التشغيل."],
-      ["🎤 الخطوة 4: ترديد AI", "اسمع الجملة وكررها بصوتك عشان لسانك ياخد على سرعة الأكسنت الأمريكي."],
-      ["✅ الخطوة 5: الاختبار السريع", "3 أسئلة فورية عشان تتأكد إنك فهمت الحوار بنسبة 100% وتاخد نقاط XP."],
-      ["✍️ الخطوة 6: تحدي الإملاء PRO", "اسمع الجملة واكتبها صح عشان تثبّت الكلمات في ذاكرتك للأبد."]
+    function togglePill(el) {
+      tapSound();
+      el.classList.toggle("active");
+    }
+
+    // ================= 60FPS LIQUID GOLD WAVE VISUALIZER =================
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    let isPlaying = false;
+    let phase = 0;
+    let amp = 4;
+    let progress = 28;
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawWave() {
+      const w = canvas.parentElement.clientWidth || 320;
+      const h = canvas.parentElement.clientHeight || 86;
+      ctx.clearRect(0, 0, w, h);
+
+      const targetAmp = isPlaying ? 26 : 5;
+      amp += (targetAmp - amp) * 0.08;
+      phase += isPlaying ? 0.11 : 0.03;
+
+      const waves = [
+        { color: "rgba(56, 189, 248, 0.45)", freq: 0.022, speed: 1.0, scale: 0.75, width: 2 },
+        { color: "rgba(212, 175, 55, 0.95)", freq: 0.03, speed: 1.4, scale: 1.0, width: 2.6 },
+        { color: "rgba(246, 224, 146, 0.55)", freq: 0.042, speed: 0.8, scale: 0.55, width: 1.5 }
+      ];
+
+      waves.forEach(wv => {
+        ctx.beginPath();
+        ctx.strokeStyle = wv.color;
+        ctx.lineWidth = wv.width;
+        for (let x = 0; x <= w; x += 3) {
+          // Taper edges to zero smoothly
+          const env = Math.sin((x / w) * Math.PI);
+          const y = h / 2 + Math.sin(x * wv.freq + phase * wv.speed) * amp * wv.scale * env;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      if (isPlaying) {
+        progress = (progress + 0.04) % 100;
+        document.getElementById("scrubFill").style.width = progress + "%";
+      }
+
+      requestAnimationFrame(drawWave);
+    }
+
+    function toggleAudio() {
+      tapSound();
+      isPlaying = !isPlaying;
+      const orb = document.getElementById("playOrb");
+      const svg = document.getElementById("playSvg");
+      orb.classList.toggle("playing", isPlaying);
+      svg.innerHTML = isPlaying
+        ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+        : '<polygon points="6 4 20 12 6 20 6 4"/>';
+    }
+
+    const steps = [
+      ["الخطوة 1: الاستماع الأعمى (Blind Listening)", "اسمع الحوار بالسرعة الأمريكية الطبيعية أولاً بدون فتح النص عشان تدرب ودنك تلقط الكلام الحقيقي بدون اعتماد على العين."],
+      ["الخطوة 2: فخاخ النطق (Pronunciation Traps)", "هنا التطبيق بيكشفلك الحروف اللي الأمريكان بلعوها أو دمجوهـا زي (Nice to meet ya) وقاعدة الـ Flap-T."],
+      ["الخطوة 3: النص والترجمة التفاعلية", "اقرأ الحوار كامل مع الترجمة المصرية الدقيقة، واضغط على أي كلمة صعبة لسماع نطقها وحفظها في الفلاش كاردز."],
+      ["الخطوة 4: ترديد AI (Shadowing Studio)", "كرر الجملة ورا المتحدث الأمريكي وسجّل صوتك للمقارنة الفورية وتظبيط الأكسنت."],
+      ["الخطوة 5: الاختبار الفوري", "أسئلة ذكية على الحوار عشان تتأكد إن الجمل والمصطلحات ثبتت في ذاكرتك بنسبة 100%."],
+      ["الخطوة 6: تحدي الإملاء PRO", "اسمع الجملة السريعة واكتبها صح عشان ترفع مستواك وتفتح شهادة إتمام المستوى."]
     ];
 
-    function pickStep(idx, el) {
-      document.querySelectorAll(".step-pill").forEach(p => p.classList.remove("active"));
+    function setStep(idx, el) {
+      tapSound();
+      document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
-      document.getElementById("stepContent").innerHTML =
-        `<strong style="color:var(--cyan);display:block;margin-bottom:4px;">${stepTexts[idx][0]}</strong>
-         <span style="color:var(--muted);">${stepTexts[idx][1]}</span>`;
+      document.getElementById("stepPanel").innerHTML =
+        `<strong style="color:var(--gold-light);display:block;margin-bottom:4px;">${steps[idx][0]}</strong>
+         <span style="color:var(--muted);">${steps[idx][1]}</span>`;
     }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    drawWave();
   </script>
 </body>
 </html>
